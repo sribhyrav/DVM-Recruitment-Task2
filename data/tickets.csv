@@ -1,0 +1,2 @@
+ticket_id,user_id,origin,destination,price,path,instructions,date
+TKT-B991624A,U007,S001,S020,12.5,S001;S002;S003;S004;S008;S012;S016;S020,Transfer at Airport|Transfer at Terminal|Transfer at Industrial Zone|Transfer at Factory District,25-10-2025 09:41

@@ -1,0 +1,15 @@
+# Cron jobs for Metro Ticket System
+# Add these to your crontab: crontab -e
+
+# Daily database backup at 2 AM
+0 2 * * * cd /opt/metro-ticket-system && ./scripts/backup_db.sh >> /var/log/metro-backup.log 2>&1
+
+# SSL certificate renewal check (Let's Encrypt renews automatically, but we restart nginx)
+0 3 * * * certbot renew --quiet && cd /opt/metro-ticket-system && docker-compose restart nginx >> /var/log/metro-ssl.log 2>&1
+
+# Weekly cleanup of old backups (keep last 30)
+0 4 * * 0 cd /opt/metro-ticket-system && find ./backups -name "*.sql.gz" -mtime +30 -delete >> /var/log/metro-cleanup.log 2>&1
+
+# Health check monitoring (every hour)
+0 * * * * cd /opt/metro-ticket-system && ./scripts/health_check.sh >> /var/log/metro-health.log 2>&1
+

@@ -1,0 +1,24 @@
+# Example override file for local development
+# Copy this to docker-compose.override.yml to customize for your environment
+# docker-compose.override.yml is automatically loaded by docker-compose
+
+version: '3.8'
+
+services:
+  web:
+    environment:
+      - DEBUG=True
+    volumes:
+      - .:/app
+    command: python manage.py runserver 0.0.0.0:8000
+
+  db:
+    ports:
+      - "5432:5432"  # Expose database port for local access
+
+  nginx:
+    # Disable nginx in development
+    # Uncomment to enable
+    # ports:
+    #   - "80:80"
+

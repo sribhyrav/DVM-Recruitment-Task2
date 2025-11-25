@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Buy Ticket - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-ticket-perforated"></i> Buy Ticket</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="origin" class="form-label">Origin Station *</label>
+                            <select class="form-select" id="origin" name="origin" required>
+                                <option value="">Select origin station</option>
+                                {% for station in stations %}
+                                <option value="{{ station.id }}">{{ station.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="destination" class="form-label">Destination Station *</label>
+                            <select class="form-select" id="destination" name="destination" required>
+                                <option value="">Select destination station</option>
+                                {% for station in stations %}
+                                <option value="{{ station.id }}">{{ station.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> 
+                        Current wallet balance: <strong>₹{{ user.wallet_balance|floatformat:2 }}</strong>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-cart-check"></i> Purchase Ticket
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

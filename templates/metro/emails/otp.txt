@@ -1,0 +1,19 @@
+Metro Ticket System - OTP Verification
+
+Dear {{ passenger.first_name|default:passenger.username }},
+
+You have requested to purchase a metro ticket. Please use the following OTP to complete your purchase:
+
+Your OTP Code: {{ otp_code }}
+
+Important:
+- This OTP is valid for {{ expires_in }} minutes
+- Do not share this OTP with anyone
+- If you did not request this OTP, please ignore this email
+
+Thank you for using Metro Ticket System!
+
+---
+This is an automated email. Please do not reply.
+© 2024 Metro Ticket System. All rights reserved.
+

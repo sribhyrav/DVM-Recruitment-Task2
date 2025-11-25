@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Offline Ticket - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-ticket-perforated"></i> Create Offline Ticket</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="passenger_id" class="form-label">Passenger *</label>
+                        <select class="form-select" id="passenger_id" name="passenger_id" required>
+                            <option value="">Select passenger</option>
+                            {% for passenger in passengers %}
+                            <option value="{{ passenger.id }}">{{ passenger.username }} ({{ passenger.email }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="origin" class="form-label">Origin Station *</label>
+                            <select class="form-select" id="origin" name="origin" required>
+                                <option value="">Select origin station</option>
+                                {% for station in stations %}
+                                <option value="{{ station.id }}">{{ station.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="destination" class="form-label">Destination Station *</label>
+                            <select class="form-select" id="destination" name="destination" required>
+                                <option value="">Select destination station</option>
+                                {% for station in stations %}
+                                <option value="{{ station.id }}">{{ station.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> 
+                        Offline tickets are marked as "Used" immediately upon creation.
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Create Ticket</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

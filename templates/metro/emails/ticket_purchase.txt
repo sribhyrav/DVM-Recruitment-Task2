@@ -1,0 +1,26 @@
+Metro Ticket System - Ticket Purchase Confirmation
+
+Dear {{ passenger.first_name|default:passenger.username }},
+
+Your ticket has been successfully purchased!
+
+Ticket Details:
+- Ticket ID: {{ ticket.ticket_id }}
+- Route: {{ origin.name }} → {{ destination.name }}
+- Price: ₹{{ ticket.price|floatformat:2 }}
+- Purchase Date: {{ ticket.purchase_date|date:"F d, Y H:i" }}
+- Status: {{ ticket.get_status_display }}
+
+{% if ticket.transfer_instructions %}
+Transfer Instructions:
+{% for instruction in ticket.transfer_instructions %}
+- {{ instruction }}
+{% endfor %}
+{% endif %}
+
+Thank you for using Metro Ticket System!
+
+---
+This is an automated email. Please do not reply.
+© 2024 Metro Ticket System. All rights reserved.
+

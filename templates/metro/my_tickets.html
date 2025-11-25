@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}My Tickets - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4"><i class="bi bi-ticket"></i> My Tickets</h2>
+    </div>
+</div>
+
+{% if tickets %}
+<div class="row">
+    {% for ticket in tickets %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><code>{{ ticket.ticket_id }}</code></span>
+                <span class="status-badge status-{{ ticket.status }}">
+                    {{ ticket.get_status_display }}
+                </span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-geo-alt"></i> {{ ticket.origin.name }} → {{ ticket.destination.name }}
+                </h5>
+                <p class="card-text">
+                    <strong>Price:</strong> ₹{{ ticket.price|floatformat:2 }}<br>
+                    <strong>Purchased:</strong> {{ ticket.purchase_date|date:"M d, Y H:i" }}<br>
+                    {% if ticket.entry_time %}
+                    <strong>Entry:</strong> {{ ticket.entry_station.name }} at {{ ticket.entry_time|date:"H:i" }}<br>
+                    {% endif %}
+                    {% if ticket.exit_time %}
+                    <strong>Exit:</strong> {{ ticket.exit_station.name }} at {{ ticket.exit_time|date:"H:i" }}<br>
+                    {% endif %}
+                    {% if ticket.is_offline_purchase %}
+                    <span class="badge bg-secondary">Offline Purchase</span>
+                    {% endif %}
+                </p>
+                {% if ticket.transfer_instructions %}
+                <div class="alert alert-info">
+                    <strong>Transfer Instructions:</strong>
+                    <ul class="mb-0">
+                        {% for instruction in ticket.transfer_instructions %}
+                        <li>{{ instruction }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <div class="card-body text-center">
+        <i class="bi bi-ticket display-1 text-muted"></i>
+        <h5 class="mt-3">No tickets yet</h5>
+        <p class="text-muted">Purchase your first ticket to get started!</p>
+        <a href="{% url 'metro:buy_ticket' %}" class="btn btn-primary">Buy Ticket</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

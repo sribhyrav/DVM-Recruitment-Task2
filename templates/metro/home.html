@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <h1 class="display-4 mb-4">Metro Ticket System</h1>
+        <p class="lead mb-5">Purchase tickets, manage your travel, and explore the metro network</p>
+        
+        {% if not user.is_authenticated %}
+        <div class="row mt-5">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-person-plus"></i> New User?</h5>
+                        <p class="card-text">Create an account to start purchasing metro tickets</p>
+                        <a href="{% url 'metro:register' %}" class="btn btn-primary">Register Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-box-arrow-in-right"></i> Existing User?</h5>
+                        <p class="card-text">Login to access your account and tickets</p>
+                        <a href="{% url 'metro:login' %}" class="btn btn-primary">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="row mt-5">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-ticket-perforated display-1 text-primary"></i>
+                        <h5 class="card-title mt-3">Buy Tickets</h5>
+                        <a href="{% url 'metro:buy_ticket' %}" class="btn btn-primary">Purchase</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-ticket display-1 text-success"></i>
+                        <h5 class="card-title mt-3">My Tickets</h5>
+                        <a href="{% url 'metro:my_tickets' %}" class="btn btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-wallet2 display-1 text-warning"></i>
+                        <h5 class="card-title mt-3">Wallet</h5>
+                        <a href="{% url 'metro:wallet' %}" class="btn btn-primary">Manage</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

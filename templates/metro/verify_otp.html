@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify OTP - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Verify OTP</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Route Information:</strong><br>
+                    From: {{ origin.name }}<br>
+                    To: {{ destination.name }}<br>
+                    Price: ₹{{ price|floatformat:2 }}<br>
+                    Stations: {{ path|length }} stations
+                </div>
+                
+                <p class="mb-3">
+                    An OTP has been sent to your email address. Please enter the 6-digit code to complete your ticket purchase.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="otp_code" class="form-label">OTP Code</label>
+                        <input type="text" class="form-control" id="otp_code" name="otp_code" 
+                               placeholder="Enter 6-digit OTP" maxlength="6" pattern="[0-9]{6}" required autofocus>
+                        <small class="text-muted">Enter the 6-digit code sent to your email</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Verify and Purchase</button>
+                </form>
+                
+                <hr>
+                <p class="text-center mb-0">
+                    <a href="{% url 'metro:buy_ticket' %}" class="btn btn-secondary">Cancel</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

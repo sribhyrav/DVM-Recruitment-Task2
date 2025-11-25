@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Footfall Monitoring - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4"><i class="bi bi-graph-up"></i> Footfall Monitoring</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Today's Footfall ({{ today|date:"M d, Y" }})</h5>
+            </div>
+            <div class="card-body">
+                {% if footfall_data %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Station</th>
+                                <th>Entry Count</th>
+                                <th>Exit Count</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for data in footfall_data %}
+                            <tr>
+                                <td><strong>{{ data.station__name }}</strong></td>
+                                <td><span class="badge bg-success">{{ data.entry_count }}</span></td>
+                                <td><span class="badge bg-danger">{{ data.exit_count }}</span></td>
+                                <td><strong>{{ data.total }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">No footfall data for today.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Last 7 Days Footfall</h5>
+            </div>
+            <div class="card-body">
+                {% if daily_footfall %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Total Scans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for data in daily_footfall %}
+                            <tr>
+                                <td>{{ data.day|date:"M d, Y" }}</td>
+                                <td><strong>{{ data.count }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">No footfall data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

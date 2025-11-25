@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Station - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Add Station</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="station_id" class="form-label">Station ID *</label>
+                        <input type="text" class="form-control" id="station_id" name="station_id" 
+                               placeholder="e.g., S001" required pattern="[A-Z0-9]+" 
+                               title="Alphanumeric characters only">
+                        <small class="text-muted">Unique identifier for the station</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Station Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               placeholder="e.g., Central Station" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lines" class="form-label">Metro Lines</label>
+                        <select class="form-select" id="lines" name="lines" multiple size="5">
+                            {% for line in lines %}
+                            <option value="{{ line.id }}">{{ line.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Hold Ctrl/Cmd to select multiple lines</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Add Station</button>
+                    <a href="{% url 'metro:admin_stations' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

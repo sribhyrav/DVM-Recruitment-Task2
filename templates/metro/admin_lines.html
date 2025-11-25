@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Lines - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-diagram-3"></i> Manage Metro Lines</h2>
+            <a href="{% url 'metro:admin_add_line' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Add Line
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                {% if lines %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Color</th>
+                                <th>Stations</th>
+                                <th>Status</th>
+                                <th>Ticket Purchasing</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for line in lines %}
+                            <tr>
+                                <td><code>{{ line.id }}</code></td>
+                                <td><strong>{{ line.name }}</strong></td>
+                                <td>
+                                    <span class="badge" style="background-color: {{ line.color }}; color: white;">
+                                        {{ line.color }}
+                                    </span>
+                                </td>
+                                <td>{{ line.stations.count }}</td>
+                                <td>
+                                    {% if line.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if line.ticket_purchasing_enabled %}
+                                    <span class="badge bg-success">Enabled</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Disabled</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form method="post" action="{% url 'metro:toggle_line_status' line.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="toggle_active">
+                                        <button type="submit" class="btn btn-sm btn-{% if line.is_active %}danger{% else %}success{% endif %}">
+                                            {% if line.is_active %}Deactivate{% else %}Activate{% endif %}
+                                        </button>
+                                    </form>
+                                    <form method="post" action="{% url 'metro:toggle_line_status' line.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="toggle_purchasing">
+                                        <button type="submit" class="btn btn-sm btn-{% if line.ticket_purchasing_enabled %}warning{% else %}info{% endif %}">
+                                            {% if line.ticket_purchasing_enabled %}Disable{% else %}Enable{% endif %} Purchasing
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">No lines yet. <a href="{% url 'metro:admin_add_line' %}">Add your first line</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

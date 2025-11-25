@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="bi bi-wallet2 display-4 text-primary"></i>
+                <h5 class="card-title mt-3">Wallet Balance</h5>
+                <h3 class="text-primary">₹{{ passenger.wallet_balance|floatformat:2 }}</h3>
+                <a href="{% url 'metro:wallet' %}" class="btn btn-primary btn-sm">Manage Wallet</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="bi bi-ticket display-4 text-success"></i>
+                <h5 class="card-title mt-3">Total Tickets</h5>
+                <h3 class="text-success">{{ passenger.tickets.count }}</h3>
+                <a href="{% url 'metro:my_tickets' %}" class="btn btn-primary btn-sm">View Tickets</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="bi bi-cash-coin display-4 text-warning"></i>
+                <h5 class="card-title mt-3">Total Spent</h5>
+                <h3 class="text-warning">₹{{ total_spent|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Tickets</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_tickets %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Route</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ticket in recent_tickets %}
+                            <tr>
+                                <td><code>{{ ticket.ticket_id }}</code></td>
+                                <td>{{ ticket.origin.name }} → {{ ticket.destination.name }}</td>
+                                <td>₹{{ ticket.price|floatformat:2 }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ ticket.status }}">
+                                        {{ ticket.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>{{ ticket.purchase_date|date:"M d, Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <a href="{% url 'metro:my_tickets' %}" class="btn btn-primary">View All Tickets</a>
+                {% else %}
+                <p class="text-muted">No tickets yet. <a href="{% url 'metro:buy_ticket' %}">Buy your first ticket!</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Line - Metro Ticket System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Add Metro Line</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="line_id" class="form-label">Line ID *</label>
+                            <input type="text" class="form-control" id="line_id" name="line_id" 
+                                   placeholder="e.g., L001" required pattern="[A-Z0-9]+">
+                            <small class="text-muted">Unique identifier for the line</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Line Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" 
+                                   placeholder="e.g., Red Line" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="color" class="form-label">Color *</label>
+                        <input type="color" class="form-control form-control-color" id="color" name="color" 
+                               value="#000000" required>
+                        <small class="text-muted">Color for the line (used in visualizations)</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="stations" class="form-label">Stations</label>
+                        <select class="form-select" id="stations" name="stations" multiple size="10">
+                            {% for station in stations %}
+                            <option value="{{ station.id }}">{{ station.name }} ({{ station.id }})</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Hold Ctrl/Cmd to select multiple stations. Stations should be in order.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Add Line</button>
+                    <a href="{% url 'metro:admin_lines' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
